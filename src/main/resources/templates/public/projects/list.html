@@ -1,25 +1,27 @@
 <!DOCTYPE html>
-<html lang="ru" xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
 
 <head th:replace="fragments/header :: html-head('Наши проекты')">
-
+    <title>Наши проекты</title>
 <!-- ================================================================================== -->
     <!-- ==== КАЛЕНДАРЬ СОБЫТИЙ ==== -->
     <style>
         /* СУПЕР-СИЛЬНЫЕ СТИЛИ КАЛЕНДАРЯ (основной уровень) */
+        /* noinspection CssUnusedSymbol */
         #calendarGrid .calendar-cell .calendar-day.has-event.future-event {
             background-color: #d4edda !important;
             border: 2px solid #28a745 !important;
             color: #155724 !important;
         }
 
+        /* noinspection CssUnusedSymbol */
         #calendarGrid .calendar-cell .calendar-day.has-event.past-event {
             background-color: #f8f9fa !important;
             border: 2px solid #6c757d !important;
             color: #495057 !important;
         }
 
+        /* noinspection CssUnusedSymbol */
         #calendarGrid .calendar-cell .calendar-day.has-event.current-event {
             background-color: #cce5ff !important;
             border: 2px solid #007bff !important;
@@ -27,6 +29,7 @@
         }
 
         /* СЕГОДНЯШНИЙ ДЕНЬ (без события) */
+        /* noinspection CssUnusedSymbol */
         #calendarGrid .calendar-cell .calendar-day.current-day:not(.has-event) {
             background-color: #e3f2fd !important;
             color: #1976d2 !important;
@@ -35,6 +38,7 @@
         }
 
         /* ОСНОВНЫЕ СТИЛИ ЯЧЕЕК */
+        /* noinspection CssUnusedSymbol */
         #calendarGrid .calendar-cell .calendar-day {
             width: 100%; height: 100%; border-radius: 8px; cursor: pointer;
             display: flex !important; align-items: center !important; justify-content: center !important;
@@ -46,6 +50,7 @@
         }
 
         /* ИНДИКАТОР СОБЫТИЙ */
+        /* noinspection CssUnusedSymbol */
         #calendarGrid .calendar-cell .calendar-day .event-indicator {
             position: absolute; bottom: 4px; right: 4px;
             width: 6px; height: 6px; border-radius: 50%;
@@ -53,6 +58,7 @@
         }
 
         /* ХОВЕР ЭФФЕКТ */
+        /* noinspection CssUnusedSymbol */
         #calendarGrid .calendar-cell .calendar-day:hover {
             background-color: rgba(0,123,255,0.1) !important;
             transform: scale(1.05);
@@ -640,8 +646,6 @@
                         </div>
                     </div>
 
-
-
                     <!-- Calendar Section -->
                     <div class="card border-0 shadow-sm">
                         <div class="card-header bg-light py-3">
@@ -698,8 +702,6 @@
                             <div id="calendarGrid">
                                 <!-- JavaScript сгенерирует календарь здесь -->
                             </div>
-
-
 
                             <!-- Ближайшие события -->
                             <div class="mt-4">
@@ -774,16 +776,6 @@
             });
         });
 
-<!--        const filters = ['statusFilter', 'categoryFilter', 'yearFilter'];-->
-<!--        filters.forEach(filterId => {-->
-<!--            const filter = document.getElementById(filterId);-->
-<!--            if (filter) {-->
-<!--                filter.addEventListener('change', function() {-->
-<!--                    this.form.submit();-->
-<!--                });-->
-<!--            }-->
-<!--        });-->
-
         const carousel = document.getElementById('projectCarousel');
         if (carousel) {
             new bootstrap.Carousel(carousel, {
@@ -824,11 +816,13 @@
         border-color: var(--bs-primary);
     }
 
+    /* noinspection CssUnusedSymbol */
     .calendar-day {
         transition: all 0.2s ease;
         cursor: pointer;
     }
 
+    /* noinspection CssUnusedSymbol */
     .calendar-day:hover:not(.bg-primary) {
         background-color: RGBA(var(--bs-primary-rgb), 0.1) !important;
     }
@@ -841,6 +835,7 @@
         font-weight: 500;
     }
 
+    /* noinspection CssUnusedSymbol */
     @media (max-width: 992px) {
         .calendar-grid {
             display: none;
@@ -853,7 +848,8 @@
         }
     }
 
-    /* Мобильная адаптация карточек проектов */
+/* Мобильная адаптация карточек проектов */
+    /* noinspection CssUnusedSymbol */
 @media (max-width: 992px) {
     .mobile-card-layout {
         height: auto !important;
@@ -901,6 +897,7 @@
 }
 
 /* Для очень маленьких экранов */
+    /* noinspection CssUnusedSymbol */
 @media (max-width: 576px) {
     .col-12.d-lg-none .position-relative {
         min-height: 240px;
@@ -920,8 +917,9 @@
     }
 }
 
-    /* Исправление для мобильной версии карточек */
-@media (max-width: 767.98px) {
+/* Исправление для мобильной версии карточек */
+    /* noinspection CssUnusedSymbol */
+@media (max-width: 768px) {
     .mobile-card {
         min-height: auto !important;
         max-height: none !important;
@@ -951,63 +949,7 @@
 }
 </style>
 
-<!--
-<script src="/js/script.js"></script>
--->
-<!-- ОТЛАДКА ДЛЯ ФОТО В КАРТОЧКАХ -->
-<script th:inline="javascript">
-    /*<![CDATA[*/
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('=== ОТЛАДКА ПРОЕКТОВ ===');
-            console.log('Всего проектов: ', [[${#lists.size(projects)}]]);
 
-            var projects = [[${projects}]];
-            if (projects && projects.length > 0) {
-                projects.forEach(function(project, index) {
-                    console.log('--- Проект ' + (index + 1) + ' ---');
-                    console.log('Название:', project.title);
-                    console.log('ID проекта:', project.id);
-                    console.log('keyPhotoIds (ID фото):', project.keyPhotoIds);
-                    console.log('hasKeyPhotos:', project.hasKeyPhotos);
-                    console.log('keyPhotos (объекты):', project.keyPhotos);
-                    console.log('featuredImagePath:', project.featuredImagePath);
-                    console.log('Есть ли keyPhotos[0]?:', project.keyPhotos && project.keyPhotos[0]);
-                    if (project.keyPhotos && project.keyPhotos[0]) {
-                        console.log('Первое фото:', project.keyPhotos[0]);
-                        console.log('Путь к первому фото:', project.keyPhotos[0].webPath);
-                    }
-                });
-            } else {
-                console.log('Нет проектов для отображения');
-            }
-        });
-    /*]]>*/
-</script>
-
-<!-- ОТЛАДКА ДЛЯ КАРУСЕЛИ -->
-<script th:inline="javascript">
-    /*<![CDATA[*/
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('=== ОТЛАДКА КАРУСЕЛИ ===');
-
-            var carouselProjects = [[${carouselProjects}]];
-            if (carouselProjects && carouselProjects.length > 0) {
-                carouselProjects.forEach(function(project, index) {
-                    console.log('--- Карусель Проект ' + (index + 1) + ' ---');
-                    console.log('Название:', project.title);
-                    console.log('ID:', project.id);
-                    console.log('keyPhotoIds:', project.keyPhotoIds);
-                    console.log('keyPhotos:', project.keyPhotos);
-                    if (project.keyPhotos && project.keyPhotos[0]) {
-                        console.log('Первое фото путь:', project.keyPhotos[0].webPath);
-                    }
-                });
-            } else {
-                console.log('Нет проектов в карусели');
-            }
-        });
-    /*]]>*/
-</script>
 
 
 <!-- ==== КАЛЕНДАРЬ СОБЫТИЙ ==== -->
@@ -1048,7 +990,7 @@
             const year = currentCalendarDate.getFullYear();
             const month = currentCalendarDate.toLocaleDateString('ru-RU', { month: 'long' });
 
-            yearElement.textContent = year;
+            yearElement.textContent = year.toString();
             monthElement.textContent = month.charAt(0).toUpperCase() + month.slice(1);
         }
     }
@@ -1057,15 +999,13 @@
     async function loadCalendarEvents(year, month) {
         try {
             const response = await fetch(`/api/calendar/events?year=${year}&month=${month}`);
-
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                console.error(`HTTP error! status: ${response.status}`);
+                return [];
             }
-
             const events = await response.json();
             console.log(`Загружено ${events.length} событий для ${year}-${month}:`, events);
             return events;
-
         } catch (error) {
             console.error('Ошибка загрузки событий календаря:', error);
             return [];
@@ -1286,7 +1226,6 @@ document.addEventListener('DOMContentLoaded', function() {
     class BackgroundParallax {
     constructor() {
         this.bg = document.getElementById('mainBackground');
-        this.lastScroll = 0;
         this.ticking = false;
         this.settings = {
             intensity: 0.01,     // Сила движения (0.1-0.5)
@@ -1316,26 +1255,21 @@ document.addEventListener('DOMContentLoaded', function() {
         this.preloadImage();
     }
 
-    update() {
-        const scrolled = window.pageYOffset;
-        const windowHeight = window.innerHeight;
-        const documentHeight = document.body.scrollHeight;
+        update() {
+            const scrolled = window.pageYOffset;
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.body.scrollHeight;
 
-        // Рассчитываем позицию (0 вверху, 1 внизу)
-        const scrollProgress = scrolled / (documentHeight - windowHeight);
+            const scrollProgress = scrolled / (documentHeight - windowHeight);
+            const moveY = scrolled * this.settings.intensity;
 
-        // Движение фона (лёгкий параллакс)
-        const moveY = scrolled * this.settings.intensity;
-        this.bg.style.transform = `translateY(${moveY}px)`;
+            this.bg.style.transform = `translateY(${moveY}px)`;
 
-        // Изменение прозрачности
-        const opacity = this.settings.opacityMin +
-                       (scrollProgress * (this.settings.opacityMax - this.settings.opacityMin));
-        this.bg.style.opacity = Math.min(this.settings.opacityMax,
-                                        Math.max(this.settings.opacityMin, opacity));
-
-        this.lastScroll = scrolled;
-    }
+            const opacity = this.settings.opacityMin +
+                (scrollProgress * (this.settings.opacityMax - this.settings.opacityMin));
+            this.bg.style.opacity = String(Math.min(this.settings.opacityMax,
+                Math.max(this.settings.opacityMin, opacity)));
+        }
 
     preloadImage() {
         const img = new Image();
@@ -1345,11 +1279,6 @@ document.addEventListener('DOMContentLoaded', function() {
         if (url !== 'none') {
             img.src = url;
         }
-    }
-
-    // Метод для изменения настроек
-    updateSettings(newSettings) {
-        this.settings = { ...this.settings, ...newSettings };
     }
 }
 
